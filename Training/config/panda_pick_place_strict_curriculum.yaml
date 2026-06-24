@@ -1,0 +1,59 @@
+behaviors:
+  PandaPickPlace:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 1024
+      buffer_size: 10240
+      learning_rate: 0.0003
+      beta: 0.006
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+      beta_schedule: constant
+      epsilon_schedule: linear
+    network_settings:
+      normalize: false
+      hidden_units: 256
+      num_layers: 3
+      vis_encode_type: simple
+    reward_signals:
+      extrinsic:
+        gamma: 0.995
+        strength: 1.0
+    keep_checkpoints: 8
+    checkpoint_interval: 100000
+    max_steps: 1000000
+    time_horizon: 128
+    summary_freq: 10000
+    threaded: true
+
+environment_parameters:
+  curriculum_stage:
+    curriculum:
+      - name: Reach
+        completion_criteria:
+          measure: reward
+          behavior: PandaPickPlace
+          signal_smoothing: true
+          min_lesson_length: 300
+          threshold: 0.10
+        value: 0.0
+      - name: GraspAndLift
+        completion_criteria:
+          measure: reward
+          behavior: PandaPickPlace
+          signal_smoothing: true
+          min_lesson_length: 400
+          threshold: 0.20
+        value: 1.0
+      - name: FullPickAndPlace
+        value: 2.0
+
+engine_settings:
+  width: 640
+  height: 480
+  quality_level: 0
+  time_scale: 20
+  target_frame_rate: -1
+  capture_frame_rate: 60

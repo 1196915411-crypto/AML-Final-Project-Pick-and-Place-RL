@@ -1,0 +1,44 @@
+# Python / environment
+.venv/
+.venv310/
+env/
+venv/
+__pycache__/
+*.pyc
+
+# Git / system
+.git/
+__MACOSX/
+.DS_Store
+Thumbs.db
+
+# AI/tool cache
+.agents/
+.codex/
+
+# Unity generated files
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+Recordings/
+
+# Unity cache
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+
+# ML-Agents / training cache
+results/
+*.onnx.meta
+
+# Large logs
+*.log
+*.tmp
